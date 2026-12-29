@@ -1,11 +1,11 @@
 # WordPress playbook
 
-Sources: WordPress/agent-skills `wp-performance` (official), WP core performance team (Performance Lab), web.dev. Two layers — always check which one is failing via `lcp_phases` / `TTFB_ms`:
+Sources: WordPress/agent-skills `wp-performance` (official), WP core performance team (Performance Lab), web.dev. Two layers • always check which one is failing via `lcp_phases` / `TTFB_ms`:
 - **Backend** (TTFB > 0.8s): caching, PHP, DB, plugins.
 - **Frontend** (render delay, JS, images): theme + plugin assets.
 
 ## What we can touch
-`detect.mjs` → `wp_theme`, `wp_plugins` from live HTML; locally `wordpress-root` / theme / plugin. Edit only the theme (prefer a **child theme** if it's a third-party theme — updates overwrite edits) or a small site-specific plugin / `mu-plugins`. Never edit third-party plugin files. WP-CLI on staging if available.
+`detect.mjs` → `wp_theme`, `wp_plugins` from live HTML; locally `wordpress-root` / theme / plugin. Edit only the theme (prefer a **child theme** if it's a third-party theme • updates overwrite edits) or a small site-specific plugin / `mu-plugins`. Never edit third-party plugin files. WP-CLI on staging if available.
 
 ## Backend / TTFB
 1. **Page cache** missing (no `x-cache`/`cf-cache-status: HIT`/`x-litespeed-cache` headers on repeat request, `curl -sI` twice) → biggest win. Owner action: host cache, LiteSpeed Cache, WP Rocket, W3TC, or Cloudflare APO. Logged-out pages must be HIT.
@@ -25,13 +25,13 @@ Sources: WordPress/agent-skills `wp-performance` (official), WP core performance
    ```php
    wp_enqueue_script('theme-main', get_theme_file_uri('js/main.js'), [], $ver, ['strategy' => 'defer', 'in_footer' => true]);
    ```
-   For third-party handles: `wp_script_add_data($handle, 'strategy', 'defer')`. jQuery-dependent inline scripts break if jQuery is deferred — test.
-3. **LCP image:** WP core (6.3+) auto-adds `fetchpriority="high"` to the first content image and skips lazy loading — but page builders, sliders and CSS background heroes bypass this. Fix in template: `wp_get_attachment_image($id, 'full', false, ['fetchpriority' => 'high', 'loading' => 'eager', 'sizes' => '100vw'])`. Remove `loading="lazy"` from the hero. Replace hero sliders (Revolution Slider etc.) with a static first image when possible (owner OK).
+   For third-party handles: `wp_script_add_data($handle, 'strategy', 'defer')`. jQuery-dependent inline scripts break if jQuery is deferred • test.
+3. **LCP image:** WP core (6.3+) auto-adds `fetchpriority="high"` to the first content image and skips lazy loading • but page builders, sliders and CSS background heroes bypass this. Fix in template: `wp_get_attachment_image($id, 'full', false, ['fetchpriority' => 'high', 'loading' => 'eager', 'sizes' => '100vw'])`. Remove `loading="lazy"` from the hero. Replace hero sliders (Revolution Slider etc.) with a static first image when possible (owner OK).
 4. **Images:** WebP/AVIF via core (Performance Lab "Modern Image Formats") or an image plugin/CDN; ensure `srcset`/`sizes` (use `wp_get_attachment_image`, not hardcoded `<img src>`); regenerate thumbnails after adding sizes.
 5. **Fonts:** self-host (`theme.json` `fontFace` for block themes, or local woff2 + `font-display: swap`); remove duplicate Google Fonts loaded by theme + builder + plugins.
-6. **Block themes:** core loads block CSS on demand — keep `should_load_separate_core_block_assets` true; remove unused `wp-block-library` styles only if no blocks used on frontend; disable emoji script (`remove_action('wp_head','print_emoji_detection_script',7)`), oEmbed if unused.
+6. **Block themes:** core loads block CSS on demand • keep `should_load_separate_core_block_assets` true; remove unused `wp-block-library` styles only if no blocks used on frontend; disable emoji script (`remove_action('wp_head','print_emoji_detection_script',7)`), oEmbed if unused.
 7. **Page builders (Elementor/Divi/WPBakery):** enable their built-in "improved asset loading / optimized DOM / CSS print method external" experiments; these settings are owner actions in wp-admin.
-8. **Optimization plugin present** (WP Rocket, LiteSpeed, Autoptimize, Perfmatters, FlyingPress): tune its settings rather than duplicating in code — delay JS execution for third parties, remove unused CSS, lazy-load iframes. List concrete settings for the owner.
+8. **Optimization plugin present** (WP Rocket, LiteSpeed, Autoptimize, Perfmatters, FlyingPress): tune its settings rather than duplicating in code • delay JS execution for third parties, remove unused CSS, lazy-load iframes. List concrete settings for the owner.
 9. **WooCommerce:** cart fragments AJAX (`wc-cart-fragments`) on non-shop pages → dequeue outside shop/cart if mini-cart not used in header.
 
 ## Verify

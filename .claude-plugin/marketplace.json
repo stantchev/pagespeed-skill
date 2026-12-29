@@ -1,0 +1,13 @@
+{
+  "name": "pagespeed-skill",
+  "owner": { "name": "stantchev", "url": "https://github.com/stantchev" },
+  "plugins": [
+    {
+      "name": "pagespeed",
+      "source": "./",
+      "description": "Fix PageSpeed Insights and Core Web Vitals (LCP, INP, CLS) on Next.js, Shopify and WordPress sites with Claude Code.",
+      "version": "1.0.0",
+      "category": "performance"
+    }
+  ]
+}

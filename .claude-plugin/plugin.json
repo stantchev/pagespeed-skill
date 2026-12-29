@@ -1,0 +1,11 @@
+{
+  "name": "pagespeed",
+  "version": "1.0.0",
+  "description": "PageSpeed Insights + Core Web Vitals audit and auto-fix skill for Next.js, Shopify and WordPress. Measures with Google PSI (lab + CrUX field data), fixes LCP, INP and CLS in your code, re-audits.",
+  "author": { "name": "stantchev", "url": "https://github.com/stantchev" },
+  "homepage": "https://github.com/stantchev/pagespeed-skill",
+  "repository": "https://github.com/stantchev/pagespeed-skill",
+  "license": "MIT",
+  "keywords": ["pagespeed", "pagespeed-insights", "core-web-vitals", "lighthouse", "web-performance", "lcp", "inp", "cls", "nextjs", "shopify", "wordpress", "seo", "claude-code", "agent-skills"],
+  "skills": ["./skills/pagespeed"]
+}

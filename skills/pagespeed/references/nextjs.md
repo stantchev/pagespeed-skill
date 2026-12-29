@@ -8,10 +8,10 @@ Sources: Vercel `react-best-practices` (vercel-labs/agent-skills), Next.js docs.
 - Next 15+/16: `next build --debug` and `experimental.optimizePackageImports`.
 
 ## LCP
-- Use `next/image` for the hero with `priority` (≤ Next 15) or `preload` (Next 16 replaces `priority`) — and correct `sizes` (e.g. `sizes="100vw"` or `"(max-width:768px) 100vw, 50vw"`). Without `sizes` a `fill` image downloads the largest variant.
+- Use `next/image` for the hero with `priority` (≤ Next 15) or `preload` (Next 16 replaces `priority`) • and correct `sizes` (e.g. `sizes="100vw"` or `"(max-width:768px) 100vw, 50vw"`). Without `sizes` a `fill` image downloads the largest variant.
 - Never lazy-load the LCP image; never render the hero only on the client (`useEffect` fetch, `'use client'` + state, `dynamic(..., {ssr:false})`). Move data fetching to a Server Component / `getStaticProps`.
 - Background image hero via CSS → convert to `next/image` with `fill` + `object-fit`.
-- Fonts: `next/font` (google or local) instead of `<link>` to Google Fonts or CSS `@import` — self-hosts, zero layout shift, `display: 'swap'`. Limit weights/subsets.
+- Fonts: `next/font` (google or local) instead of `<link>` to Google Fonts or CSS `@import` • self-hosts, zero layout shift, `display: 'swap'`. Limit weights/subsets.
 - TTFB: prefer static/ISR (`export const revalidate = N`, `generateStaticParams`) over `force-dynamic`; check for `cookies()`/`headers()`/`searchParams` accidentally making a route dynamic; parallelize awaits (`Promise.all`), wrap slow parts in `<Suspense>` to stream.
 - `images.unoptimized: true` in next.config, or `output: 'export'` without a loader → images not optimized; fix with a loader/CDN or pre-optimize.
 

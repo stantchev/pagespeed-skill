@@ -19,7 +19,7 @@ user-invocable: true
 /pagespeed                          no URL → infer from the project (package.json homepage, vercel/netlify config, shopify.theme.toml store, WP siteurl) or ask
 ```
 
-Skill dir: `~/.claude/skills/pagespeed` (below: `$S`). Scripts need Node 18+.
+Skill dir: `${CLAUDE_SKILL_DIR}` (below: `$S`). If that is not a real path, `$S` is the folder that contains this SKILL.md. Scripts need Node 18+.
 
 ## Workflow
 
@@ -30,7 +30,7 @@ Run in parallel:
 
 Key: `$GOOGLE_PAGESPEED_API_KEY`, else `$S/.env`, else `../speed-fix/.env`, else anonymous (rate-limited; script retries 3×). PSI only works on public URLs; for localhost/staging behind auth use `npx lighthouse <url> --output=json --only-categories=performance --form-factor=mobile --chrome-flags="--headless"`.
 
-Lab scores swing ±5–10 between runs. If the score is borderline or a claim matters, run PSI 3× and use the median.
+Lab scores swing ±5-10 between runs. If the score is borderline or a claim matters, run PSI 3× and use the median.
 
 ### 2. Diagnose
 Read `references/audits.md` (audit id → root cause → fix). Then read ONLY the playbook for the detected platform:
@@ -40,7 +40,7 @@ Read `references/audits.md` (audit id → root cause → fix). Then read ONLY th
 - anything else → `audits.md` generic fixes are enough.
 
 Rules for diagnosis:
-- **Field data beats lab data.** If CrUX exists, the failing field metric decides the priority (Google ranks on field p75). INP has no lab equivalent — TBT is the proxy.
+- **Field data beats lab data.** If CrUX exists, the failing field metric decides the priority (Google ranks on field p75). INP has no lab equivalent • TBT is the proxy.
 - Use `lcp_phases`: big TTFB → server/cache; big resource load delay → LCP image discovered late; big render delay → render-blocking CSS/JS or client-side rendering.
 - Separate what is **in the code you have** from what is **outside** (third-party apps, hosting, CDN, plugin settings in wp-admin, Shopify apps). Outside items go to a "needs owner action" list, not into edits.
 
@@ -52,7 +52,7 @@ Show a table, ranked by expected impact (savings_ms on the failing metric, then 
 Then a "needs owner action" list. Stop and wait for approval unless `--apply`.
 
 ### 4. Apply
-- Smallest correct diff; follow the project's existing style. Never change visual design or remove features/tracking without explicit OK — defer/delay them instead.
+- Smallest correct diff; follow the project's existing style. Never change visual design or remove features/tracking without explicit OK • defer/delay them instead.
 - Never add new dependencies/plugins without asking.
 - After edits run the project's checks: Next.js `<pm> run build` (+ lint/typecheck if present); Shopify `shopify theme check` (if CLI installed); WordPress `php -l` on changed files.
 
@@ -66,4 +66,4 @@ A single self-contained HTML page: summary in plain language, score/metric befor
 - Don't claim a metric fails without PSI/Lighthouse/CrUX evidence.
 - Don't promise a specific score. Promise fixes for named audits.
 - Don't touch `.env` or secrets; never print the API key.
-- Don't edit production WordPress/Shopify directly (no live theme push, no wp-admin changes) — work in the local copy / unpublished theme / staging and tell the user how to publish.
+- Don't edit production WordPress/Shopify directly (no live theme push, no wp-admin changes) • work in the local copy / unpublished theme / staging and tell the user how to publish.
