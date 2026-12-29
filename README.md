@@ -33,6 +33,23 @@ Real result on a production site, PageSpeed Insights, **mobile**:
 | **SEO** | 🟠 61 | 🟢 **100** | +39 |
 | **Agentic Browsing** | 3/3 | 3/3 | — |
 
+### Next.js site with a live 3D hero: 61 → 100
+
+[delgadocafe.vercel.app](https://delgadocafe.vercel.app/), a pizzeria site with a three.js pizza on the homepage. Fixed with Claude Code using the same audit → plan → fix → verify workflow, **with the 3D and its animations kept**.
+
+| | Before | After |
+|:---:|:---:|:---:|
+| **Mobile** | <img src="assets/delgado-before-mobile-63.png" alt="PageSpeed Insights mobile score before optimization: Performance 63, Accessibility 100, Best Practices 100, SEO 100" width="420"> | <img src="assets/delgado-after-mobile-100.png" alt="PageSpeed Insights mobile score after optimization: Performance 100, Accessibility 100, Best Practices 100, SEO 100" width="420"> |
+| **Desktop** | <img src="assets/delgado-before-desktop-61.png" alt="PageSpeed Insights desktop score before optimization: Performance 61, Accessibility 100, Best Practices 100, SEO 100" width="420"> | <img src="assets/delgado-after-desktop-100.png" alt="PageSpeed Insights desktop score after optimization: Performance 100, Accessibility 100, Best Practices 100, SEO 100" width="420"> |
+
+| Metric | Mobile before | Mobile after | Desktop before | Desktop after |
+|---|:---:|:---:|:---:|:---:|
+| **Performance** | 🟠 63 | 🟢 **100** | 🟠 61 | 🟢 **100** |
+| **Total Blocking Time** | 32,390 ms | **0 ms** | 26,750 ms | **0 ms** |
+| **Speed Index** | 7.6 s | **1.2 s** | 4.2 s | **0.6 s** |
+
+**What fixed it:** a still image paints first and the 3D starts on the first interaction (or about 10 s after load), devices without a working graphics card keep the still, and the fonts were cut to half their size. Lab scores don't include the 3D, because it starts after the test has finished measuring.
+
 ---
 
 ## Why this skill
